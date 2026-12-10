@@ -26,6 +26,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install helper package
+        run: pip install --quiet cryptography
       - name: Fetch publication data from ADS
         env:
           ADS_TOKEN: ${{ secrets.ADS_TOKEN }}

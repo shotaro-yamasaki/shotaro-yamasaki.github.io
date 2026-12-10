@@ -8,7 +8,7 @@ then writes data/ads.json with:
 index.html merges this file when the page loads. If the file is missing, the page shows PUBS as written.
 
 Needs the repository secret ADS_TOKEN (https://ui.adsabs.harvard.edu/user/settings/token).
-Only the Python standard library is needed.
+Needs only the standard library, plus the cryptography package when the ADS server sends an incomplete certificate chain.
 """
 import datetime as dt
 import json
@@ -16,7 +16,6 @@ import os
 import re
 import ssl
 import sys
-import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -57,22 +56,27 @@ def _repair_ssl(host="api.adsabs.harvard.edu"):
     stays on: the chain must still end at a root the system trusts.
     """
     global _CTX
+    from cryptography import x509  # installed by the workflow, only needed here
+    from cryptography.x509.oid import AuthorityInformationAccessOID, ExtensionOID
+
     extra = []
-    pem = ssl.get_server_certificate((host, 443))
+    der = ssl.PEM_cert_to_DER_cert(ssl.get_server_certificate((host, 443)))
     for depth in range(3):
-        with tempfile.NamedTemporaryFile("w", suffix=".pem", delete=False) as f:
-            f.write(pem)
-        info = ssl._ssl._test_decode_cert(f.name)  # noqa: SLF001
-        os.unlink(f.name)
-        print(f"[ssl] cert {depth}: subject={dict(x[0] for x in info.get('subject', ()))} "
-              f"issuer={dict(x[0] for x in info.get('issuer', ()))} notAfter={info.get('notAfter')}")
-        urls = info.get("caIssuers") or ()
-        if not urls:
+        cert = x509.load_der_x509_certificate(der)
+        print(f"[ssl] cert {depth}: subject={cert.subject.rfc4514_string()} "
+              f"issuer={cert.issuer.rfc4514_string()} notAfter={cert.not_valid_after_utc:%Y-%m-%d}")
+        if depth:
+            extra.append(ssl.DER_cert_to_PEM_cert(der))
+        try:
+            aia = cert.extensions.get_extension_for_oid(ExtensionOID.AUTHORITY_INFORMATION_ACCESS).value
+        except x509.ExtensionNotFound:
+            break
+        urls = [d.access_location.value for d in aia if d.access_method == AuthorityInformationAccessOID.CA_ISSUERS]
+        if not urls or cert.issuer == cert.subject:
             break
         with urllib.request.urlopen(urls[0], timeout=30) as r:
             raw = r.read()
-        pem = raw.decode() if raw.lstrip().startswith(b"-----BEGIN") else ssl.DER_cert_to_PEM_cert(raw)
-        extra.append(pem)
+        der = ssl.PEM_cert_to_DER_cert(raw.decode()) if raw.lstrip().startswith(b"-----BEGIN") else raw
     ctx = ssl.create_default_context()
     if extra:
         ctx.load_verify_locations(cadata="".join(extra))
