@@ -76,7 +76,19 @@ def _repair_ssl(host="api.adsabs.harvard.edu"):
             break
         with urllib.request.urlopen(urls[0], timeout=30) as r:
             raw = r.read()
-        der = ssl.PEM_cert_to_DER_cert(raw.decode()) if raw.lstrip().startswith(b"-----BEGIN") else raw
+        if raw.lstrip().startswith(b"-----BEGIN"):
+            der = ssl.PEM_cert_to_DER_cert(raw.decode())
+        else:
+            try:
+                x509.load_der_x509_certificate(raw)
+                der = raw
+            except ValueError:  # a .p7c bundle (PKCS#7), as Sectigo serves for its roots
+                from cryptography.hazmat.primitives.serialization import Encoding, pkcs7
+                certs = pkcs7.load_der_pkcs7_certificates(raw)
+                for c in certs:
+                    print(f"[ssl] bundle cert: subject={c.subject.rfc4514_string()} issuer={c.issuer.rfc4514_string()}")
+                    extra.append(c.public_bytes(Encoding.PEM).decode())
+                break
     ctx = ssl.create_default_context()
     if extra:
         ctx.load_verify_locations(cadata="".join(extra))
