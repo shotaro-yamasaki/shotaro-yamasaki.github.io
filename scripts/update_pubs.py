@@ -14,7 +14,9 @@ import datetime as dt
 import json
 import os
 import re
+import ssl
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -40,6 +42,44 @@ JOURNALS = {  # ADS bibstem -> short name used on the page
 }
 
 
+_CTX = None  # SSL context used for ADS. Replaced by _repair_ssl() if the server sends an incomplete chain.
+
+
+def _is_cert_error(e):
+    return isinstance(getattr(e, "reason", e), ssl.SSLCertVerificationError)
+
+
+def _repair_ssl(host="api.adsabs.harvard.edu"):
+    """Build a verifying SSL context that also trusts the missing intermediate certificates.
+
+    Some servers do not send their intermediate certificate. Browsers download it from the
+    "CA Issuers" URL in the certificate, but Python does not. We do that here. Verification
+    stays on: the chain must still end at a root the system trusts.
+    """
+    global _CTX
+    extra = []
+    pem = ssl.get_server_certificate((host, 443))
+    for depth in range(3):
+        with tempfile.NamedTemporaryFile("w", suffix=".pem", delete=False) as f:
+            f.write(pem)
+        info = ssl._ssl._test_decode_cert(f.name)  # noqa: SLF001
+        os.unlink(f.name)
+        print(f"[ssl] cert {depth}: subject={dict(x[0] for x in info.get('subject', ()))} "
+              f"issuer={dict(x[0] for x in info.get('issuer', ()))} notAfter={info.get('notAfter')}")
+        urls = info.get("caIssuers") or ()
+        if not urls:
+            break
+        with urllib.request.urlopen(urls[0], timeout=30) as r:
+            raw = r.read()
+        pem = raw.decode() if raw.lstrip().startswith(b"-----BEGIN") else ssl.DER_cert_to_PEM_cert(raw)
+        extra.append(pem)
+    ctx = ssl.create_default_context()
+    if extra:
+        ctx.load_verify_locations(cadata="".join(extra))
+    _CTX = ctx
+    print(f"[ssl] added {len(extra)} intermediate certificate(s) from the CA Issuers URL")
+
+
 def ads_search(q, fl=FL, rows=200):
     token = re.sub(r"^Bearer:?\s*", "", os.environ["ADS_TOKEN"].strip()).strip()
     docs, start = [], 0
@@ -48,7 +88,7 @@ def ads_search(q, fl=FL, rows=200):
         req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
         for i in range(3):
             try:
-                with urllib.request.urlopen(req, timeout=90) as r:
+                with urllib.request.urlopen(req, timeout=90, context=_CTX) as r:
                     res = json.loads(r.read())["response"]
                 break
             except urllib.error.HTTPError as e:
@@ -57,7 +97,11 @@ def ads_search(q, fl=FL, rows=200):
                 if i == 2:
                     raise
                 time.sleep(5 * (i + 1))
-            except Exception:  # noqa: BLE001
+            except Exception as e:  # noqa: BLE001
+                if _is_cert_error(e) and _CTX is None:
+                    print(f"[ssl] certificate check failed: {e}. Trying to complete the chain.")
+                    _repair_ssl()
+                    continue
                 if i == 2:
                     raise
                 time.sleep(5 * (i + 1))
