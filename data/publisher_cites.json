@@ -1,105 +1,205 @@
 {
- "updated": "2026-12-18T09:03:32+00:00",
+ "updated": "2026-12-18T09:19:10+00:00",
  "by_doi": {
   "10.1038/nature17140": {
-   "c": 237,
-   "publisher": "Springer Science and Business Media LLC"
+   "c": 255,
+   "publisher": "Springer Science and Business Media LLC",
+   "crossref": 237,
+   "src": "dimensions",
+   "dimensions": 255,
+   "fcr": 55.09
   },
   "10.1051/0004-6361/202452714": {
-   "c": 7,
-   "publisher": "EDP Sciences"
+   "c": 10,
+   "publisher": "EDP Sciences",
+   "crossref": 7,
+   "src": "dimensions",
+   "dimensions": 10,
+   "fcr": null
   },
   "10.1088/1538-3873/ac8f71": {
-   "c": 73,
-   "publisher": "IOP Publishing"
+   "c": 109,
+   "publisher": "IOP Publishing",
+   "crossref": 73,
+   "src": "dimensions",
+   "dimensions": 109,
+   "fcr": 34.19
   },
   "10.1088/1538-3873/ae918e": {
    "c": 0,
-   "publisher": "IOP Publishing"
+   "publisher": "IOP Publishing",
+   "crossref": 0,
+   "src": "dimensions",
+   "dimensions": 0,
+   "fcr": null
   },
   "10.1093/mnras/staa2223": {
-   "c": 16,
-   "publisher": "Oxford University Press (OUP)"
+   "c": 18,
+   "publisher": "Oxford University Press (OUP)",
+   "crossref": 16,
+   "src": "dimensions",
+   "dimensions": 18,
+   "fcr": 4.7
   },
   "10.1093/mnras/stac065": {
-   "c": 67,
-   "publisher": "Oxford University Press (OUP)"
+   "c": 87,
+   "publisher": "Oxford University Press (OUP)",
+   "crossref": 67,
+   "src": "dimensions",
+   "dimensions": 87,
+   "fcr": 27.29
   },
   "10.1093/mnras/stac1689": {
-   "c": 5,
-   "publisher": "Oxford University Press (OUP)"
+   "c": 7,
+   "publisher": "Oxford University Press (OUP)",
+   "crossref": 5,
+   "src": "dimensions",
+   "dimensions": 7,
+   "fcr": 2.2
   },
   "10.1093/mnras/stac234": {
-   "c": 11,
-   "publisher": "Oxford University Press (OUP)"
+   "c": 15,
+   "publisher": "Oxford University Press (OUP)",
+   "crossref": 11,
+   "src": "dimensions",
+   "dimensions": 15,
+   "fcr": 4.7
   },
   "10.1093/mnras/stac3018": {
    "c": 1,
-   "publisher": "Oxford University Press (OUP)"
+   "publisher": "Oxford University Press (OUP)",
+   "crossref": 1,
+   "src": "dimensions",
+   "dimensions": 1,
+   "fcr": 0.31
   },
   "10.1093/mnras/stac483": {
-   "c": 22,
-   "publisher": "Oxford University Press (OUP)"
+   "c": 28,
+   "publisher": "Oxford University Press (OUP)",
+   "crossref": 22,
+   "src": "dimensions",
+   "dimensions": 28,
+   "fcr": 8.78
   },
   "10.1093/mnras/stac699": {
-   "c": 2,
-   "publisher": "Oxford University Press (OUP)"
+   "c": 3,
+   "publisher": "Oxford University Press (OUP)",
+   "crossref": 2,
+   "src": "dimensions",
+   "dimensions": 3,
+   "fcr": 0.94
   },
   "10.1093/mnras/stad3844": {
-   "c": 23,
-   "publisher": "Oxford University Press (OUP)"
+   "c": 39,
+   "publisher": "Oxford University Press (OUP)",
+   "crossref": 23,
+   "src": "dimensions",
+   "dimensions": 39,
+   "fcr": 13.67
   },
   "10.1093/mnras/stae281": {
-   "c": 16,
-   "publisher": "Oxford University Press (OUP)"
+   "c": 19,
+   "publisher": "Oxford University Press (OUP)",
+   "crossref": 16,
+   "src": "dimensions",
+   "dimensions": 19,
+   "fcr": 8.44
   },
   "10.1093/mnras/stw1206": {
-   "c": 25,
-   "publisher": "Oxford University Press (OUP)"
+   "c": 29,
+   "publisher": "Oxford University Press (OUP)",
+   "crossref": 25,
+   "src": "dimensions",
+   "dimensions": 29,
+   "fcr": 6.27
   },
   "10.1093/mnras/sty3388": {
-   "c": 8,
-   "publisher": "Oxford University Press (OUP)"
+   "c": 9,
+   "publisher": "Oxford University Press (OUP)",
+   "crossref": 8,
+   "src": "dimensions",
+   "dimensions": 9,
+   "fcr": 2.12
   },
   "10.1093/mnrasl/slad184": {
-   "c": 6,
-   "publisher": "Oxford University Press (OUP)"
+   "c": 7,
+   "publisher": "Oxford University Press (OUP)",
+   "crossref": 6,
+   "src": "dimensions",
+   "dimensions": 7,
+   "fcr": 2.45
   },
   "10.1093/pasj/psy029": {
-   "c": 66,
-   "publisher": "Oxford University Press (OUP)"
+   "c": 81,
+   "publisher": "Oxford University Press (OUP)",
+   "crossref": 66,
+   "src": "dimensions",
+   "dimensions": 81,
+   "fcr": 19.07
   },
   "10.1093/pasj/psy102": {
-   "c": 3,
-   "publisher": "Oxford University Press (OUP)"
+   "c": 6,
+   "publisher": "Oxford University Press (OUP)",
+   "crossref": 3,
+   "src": "dimensions",
+   "dimensions": 6,
+   "fcr": 1.41
   },
   "10.3847/1538-4357/ab58c4": {
-   "c": 115,
-   "publisher": "American Astronomical Society"
+   "c": 180,
+   "publisher": "American Astronomical Society",
+   "crossref": 115,
+   "src": "dimensions",
+   "dimensions": 180,
+   "fcr": 47.01
   },
   "10.3847/1538-4357/ad2fce": {
    "c": 6,
-   "publisher": "American Astronomical Society"
+   "publisher": "American Astronomical Society",
+   "crossref": 6,
+   "src": "dimensions",
+   "dimensions": 6,
+   "fcr": 2.66
   },
   "10.3847/1538-4357/ada956": {
-   "c": 2,
-   "publisher": "American Astronomical Society"
+   "c": 3,
+   "publisher": "American Astronomical Society",
+   "crossref": 2,
+   "src": "dimensions",
+   "dimensions": 3,
+   "fcr": null
   },
   "10.3847/1538-4357/ade237": {
-   "c": 2,
-   "publisher": "American Astronomical Society"
+   "c": 3,
+   "publisher": "American Astronomical Society",
+   "crossref": 2,
+   "src": "dimensions",
+   "dimensions": 3,
+   "fcr": null
   },
   "10.3847/1538-4357/aeb4b1": {
    "c": 0,
-   "publisher": "American Astronomical Society"
+   "publisher": "American Astronomical Society",
+   "crossref": 0,
+   "src": "dimensions",
+   "dimensions": 0,
+   "fcr": null
   },
   "10.3847/2041-8213/adc10b": {
    "c": 4,
-   "publisher": "American Astronomical Society"
+   "publisher": "American Astronomical Society",
+   "crossref": 4,
+   "src": "dimensions",
+   "dimensions": 4,
+   "fcr": null
   },
   "10.3847/2041-8213/ae2d19": {
-   "c": 4,
-   "publisher": "American Astronomical Society"
+   "c": 11,
+   "publisher": "American Astronomical Society",
+   "crossref": 4,
+   "src": "dimensions",
+   "dimensions": 11,
+   "fcr": null
   }
  }
 }
