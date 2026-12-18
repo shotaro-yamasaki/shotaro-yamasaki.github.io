@@ -1,0 +1,105 @@
+{
+ "updated": "2026-12-18T09:03:32+00:00",
+ "by_doi": {
+  "10.1038/nature17140": {
+   "c": 237,
+   "publisher": "Springer Science and Business Media LLC"
+  },
+  "10.1051/0004-6361/202452714": {
+   "c": 7,
+   "publisher": "EDP Sciences"
+  },
+  "10.1088/1538-3873/ac8f71": {
+   "c": 73,
+   "publisher": "IOP Publishing"
+  },
+  "10.1088/1538-3873/ae918e": {
+   "c": 0,
+   "publisher": "IOP Publishing"
+  },
+  "10.1093/mnras/staa2223": {
+   "c": 16,
+   "publisher": "Oxford University Press (OUP)"
+  },
+  "10.1093/mnras/stac065": {
+   "c": 67,
+   "publisher": "Oxford University Press (OUP)"
+  },
+  "10.1093/mnras/stac1689": {
+   "c": 5,
+   "publisher": "Oxford University Press (OUP)"
+  },
+  "10.1093/mnras/stac234": {
+   "c": 11,
+   "publisher": "Oxford University Press (OUP)"
+  },
+  "10.1093/mnras/stac3018": {
+   "c": 1,
+   "publisher": "Oxford University Press (OUP)"
+  },
+  "10.1093/mnras/stac483": {
+   "c": 22,
+   "publisher": "Oxford University Press (OUP)"
+  },
+  "10.1093/mnras/stac699": {
+   "c": 2,
+   "publisher": "Oxford University Press (OUP)"
+  },
+  "10.1093/mnras/stad3844": {
+   "c": 23,
+   "publisher": "Oxford University Press (OUP)"
+  },
+  "10.1093/mnras/stae281": {
+   "c": 16,
+   "publisher": "Oxford University Press (OUP)"
+  },
+  "10.1093/mnras/stw1206": {
+   "c": 25,
+   "publisher": "Oxford University Press (OUP)"
+  },
+  "10.1093/mnras/sty3388": {
+   "c": 8,
+   "publisher": "Oxford University Press (OUP)"
+  },
+  "10.1093/mnrasl/slad184": {
+   "c": 6,
+   "publisher": "Oxford University Press (OUP)"
+  },
+  "10.1093/pasj/psy029": {
+   "c": 66,
+   "publisher": "Oxford University Press (OUP)"
+  },
+  "10.1093/pasj/psy102": {
+   "c": 3,
+   "publisher": "Oxford University Press (OUP)"
+  },
+  "10.3847/1538-4357/ab58c4": {
+   "c": 115,
+   "publisher": "American Astronomical Society"
+  },
+  "10.3847/1538-4357/ad2fce": {
+   "c": 6,
+   "publisher": "American Astronomical Society"
+  },
+  "10.3847/1538-4357/ada956": {
+   "c": 2,
+   "publisher": "American Astronomical Society"
+  },
+  "10.3847/1538-4357/ade237": {
+   "c": 2,
+   "publisher": "American Astronomical Society"
+  },
+  "10.3847/1538-4357/aeb4b1": {
+   "c": 0,
+   "publisher": "American Astronomical Society"
+  },
+  "10.3847/2041-8213/adc10b": {
+   "c": 4,
+   "publisher": "American Astronomical Society"
+  },
+  "10.3847/2041-8213/ae2d19": {
+   "c": 4,
+   "publisher": "American Astronomical Society"
+  }
+ }
+}
