@@ -28,7 +28,7 @@ OUT = ROOT / "data" / "ads.json"
 ORCID = "0000-0002-1688-8708"
 ME = "Yamasaki, S"
 ADS_URL = "https://api.adsabs.harvard.edu/v1/search/query"
-FL = "bibcode,identifier,title,author,pub,volume,page,year,pubdate,citation_count,property,doctype"
+FL = "bibcode,identifier,title,author,pub,volume,page,year,pubdate,citation_count,property,doctype,doi"
 # ADS records never to add automatically (bibcodes). Add here if a wrong paper appears.
 EXCLUDE = set()
 KEEP_DOCTYPES = {"article", "eprint"}
@@ -125,6 +125,14 @@ def ads_search(q, fl=FL, rows=200):
         start += len(res["docs"])
         if not res["docs"] or start >= res["numFound"]:
             return docs
+
+
+def doi_of(doc):
+    """The publisher DOI of a record, or None (arXiv DOIs are not publisher DOIs)."""
+    for doi in doc.get("doi") or []:
+        if not doi.lower().startswith("10.48550/"):
+            return doi
+    return None
 
 
 def norm_title(t):
@@ -232,7 +240,7 @@ def main():
         new.append({
             "a": a_str, "t": title_of(d), "y": int(d["year"]) if jr and d.get("year") else "",
             "j": jr or "arXiv preprint", "ax": a, "c": d.get("citation_count") or 0, "cat": cat,
-            "bibcode": d["bibcode"], "date": d.get("pubdate", ""),
+            "bibcode": d["bibcode"], "date": d.get("pubdate", ""), "doi": doi_of(d),
         })
     # One entry per paper even if ADS lists the preprint and the journal version separately.
     seen, uniq = set(), []
@@ -245,7 +253,7 @@ def main():
 
     def rec(d):
         return {"c": d.get("citation_count") or 0, "j": journal_ref(d),
-                "y": int(d["year"]) if d.get("year") else None, "bibcode": d["bibcode"]}
+                "y": int(d["year"]) if d.get("year") else None, "bibcode": d["bibcode"], "doi": doi_of(d)}
 
     out = {
         "updated": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),

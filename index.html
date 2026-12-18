@@ -616,9 +616,15 @@ function applyAds(A) {
     const r = (p.ax && A.by_arxiv[p.ax]) || A.by_title[p.t];
     if (!r) continue;
     p.c = r.c;
+    p.doi = r.doi;
+    const pc = r.doi && PUB_CITES[r.doi.toLowerCase()];
+    if (pc) { p.c = pc.c; p.csrc = "publisher"; }
     if (r.j && /submitted|accepted|in press/i.test(p.j)) { p.j = r.j; if (r.y) p.y = r.y; }
   }
-  const fresh = (A.new || []).map(p => ({ ...p, auto: true }));
+  const fresh = (A.new || []).map(p => {
+    const pc = p.doi && PUB_CITES[p.doi.toLowerCase()];
+    return pc ? { ...p, c: pc.c, csrc: "publisher", auto: true } : { ...p, auto: true };
+  });
   ALL = ["first", "co", "review"].flatMap(cat => [...fresh.filter(p => p.cat === cat), ...PUBS.filter(p => p.cat === cat)]);
   ALL.forEach((p, i) => p.n = i + 1);
 
@@ -641,12 +647,18 @@ function applyAds(A) {
                 ja: `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`, zh: `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日` };
   const sci = "https://scixplorer.org/search?q=orcid%3A0000-0002-1688-8708&amp;sort=date+desc";
   setText(document.getElementById("pubsource"),
-    `Citation counts are from NASA ADS and are updated every day (last update: ${ymd.en}). For the full record, see <a href="${sci}" target="_blank" rel="noopener">SciX</a>.`,
-    `被引用数はNASA ADSの値で、毎日自動で更新しています(最終更新:${ymd.ja})。全体は<a href="${sci}" target="_blank" rel="noopener">SciX</a>をご覧ください。`,
-    `引用次數取自NASA ADS,每日自動更新(最後更新:${ymd.zh})。完整列表請見<a href="${sci}" target="_blank" rel="noopener">SciX</a>。`);
+    `Citation counts of published papers are those reported by the publishers (via Crossref) and are updated every week. Preprints use NASA ADS, updated every day (last update: ${ymd.en}). For the full record, see <a href="${sci}" target="_blank" rel="noopener">SciX</a>.`,
+    `出版済みの論文の被引用数は各出版社の値(Crossref経由)で、毎週自動で更新しています。プレプリントはNASA ADSの値で、毎日更新しています(最終更新:${ymd.ja})。全体は<a href="${sci}" target="_blank" rel="noopener">SciX</a>をご覧ください。`,
+    `已出版論文的引用次數取自各出版社(經由Crossref),每週自動更新。預印本取自NASA ADS,每日更新(最後更新:${ymd.zh})。完整列表請見<a href="${sci}" target="_blank" rel="noopener">SciX</a>。`);
   render(FILTER);
 }
-fetch("data/ads.json?" + Date.now()).then(r => r.ok ? r.json() : null).then(A => { if (A) applyAds(A); }).catch(() => {});
+/* Weekly publisher counts (data/publisher_cites.json, from Crossref). If the file is missing, ADS counts are used. */
+let PUB_CITES = {};
+const getJSON = u => fetch(u + "?" + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null);
+Promise.all([getJSON("data/ads.json"), getJSON("data/publisher_cites.json")]).then(([A, P]) => {
+  if (P && P.by_doi) PUB_CITES = P.by_doi;
+  if (A) applyAds(A);
+});
 
 document.getElementById("copy").addEventListener("click", e => {
   const t = document.getElementById("email").textContent;
