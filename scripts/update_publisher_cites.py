@@ -1,9 +1,10 @@
-"""Fetch the citation count that each publisher reports, through Crossref.
+"""Fetch the citation count shown on each journal's website (Dimensions), with Crossref as backup.
 
-Journals (AAS/IOP, Oxford, Springer Nature, ...) register references with Crossref, and the
-"cited by" count on their article pages comes from there. This script reads the DOIs that
+Journal websites (Oxford, AAS/IOP, Springer Nature, ...) show a Dimensions badge with the citation
+count and the field citation ratio. This script uses that count. If Dimensions has no record, it uses
+the Crossref count (is-referenced-by-count) that publishers register. This script reads the DOIs that
 scripts/update_pubs.py saved in data/ads.json, asks Crossref for each paper's count
-(is-referenced-by-count), and writes data/publisher_cites.json.
+and writes data/publisher_cites.json.
 index.html shows this count for every paper that has a publisher DOI. Papers without one
 (preprints) keep the NASA ADS count.
 
@@ -32,6 +33,27 @@ if os.environ.get("CROSSREF_MAILTO"):
 def dois_from_ads(ads):
     recs = list(ads.get("by_arxiv", {}).values()) + list(ads.get("by_title", {}).values()) + ads.get("new", [])
     return sorted({r["doi"].lower() for r in recs if r.get("doi")})
+
+
+def dimensions_metrics(doi):
+    """Citation count and field citation ratio from Dimensions, the badge shown on journal websites
+    (Oxford, IOP/AAS, Springer Nature). Free API, no token."""
+    url = "https://metrics-api.dimensions.ai/doi/" + urllib.parse.quote(doi, safe="/")
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    for i in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                m = json.loads(r.read())
+            return m.get("times_cited"), m.get("field_citation_ratio")
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None, None
+            if i == 2:
+                raise
+        except Exception:  # noqa: BLE001
+            if i == 2:
+                raise
+        time.sleep(5 * (i + 1))
 
 
 def crossref_count(doi):
@@ -74,8 +96,16 @@ def main():
         if c is None:
             print(f"  {doi}: not in Crossref")
             continue
-        by_doi[doi] = {"c": c, "publisher": pub}
-        print(f"  {doi}: {c} ({pub})")
+        rec = {"c": c, "publisher": pub, "crossref": c, "src": "crossref"}
+        try:
+            dc, fcr = dimensions_metrics(doi)
+        except Exception as e:  # noqa: BLE001
+            dc, fcr = None, None
+            print(f"  {doi}: Dimensions failed ({e}); using Crossref")
+        if dc is not None:
+            rec.update({"c": dc, "dimensions": dc, "fcr": fcr, "src": "dimensions"})
+        by_doi[doi] = rec
+        print(f"  {doi}: {rec['c']} [{rec['src']}] crossref={c} fcr={fcr} ({pub})")
         time.sleep(0.2)
     if dois and len(failed) == len(dois):
         sys.exit("Crossref could not be reached for any paper. Nothing written.")
