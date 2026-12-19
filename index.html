@@ -124,6 +124,9 @@ section { padding-block: 4.5rem; border-bottom: 1px solid var(--line); }
 .tag.stu { color: var(--accent-2); border-color: color-mix(in srgb, var(--accent-2) 45%, transparent); }
 .pub .c { text-align: right; font: 500 0.85rem var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pub .c b { display: block; color: var(--fg); font-size: 1rem; }
+.pub .c a { color: inherit; text-decoration: none; }
+.pub .c a:hover b, .pub .c a:focus-visible b { color: var(--accent, #7dd3fc); text-decoration: underline; }
+.pub .c .fcr { display: block; margin-top: 0.15rem; font-size: 0.72rem; color: var(--accent, #7dd3fc); white-space: nowrap; }
 @media (max-width: 560px) { .pub { grid-template-columns: 2.4rem minmax(0, 1fr); } .pub .c { grid-column: 2; text-align: left; } .pub .c b { display: inline; margin-right: 0.3rem; } }
 .pubnote { margin-top: 1.2rem; font-size: 0.85rem; color: var(--muted); }
 
@@ -479,6 +482,10 @@ footer p { font: 400 0.78rem var(--font-mono); color: var(--muted); }
 <script>
 /* ============ Publication data — edit here ============
    cat: "first" | "co" | "review"   rep: representative number   stu: true if student-led */
+/* Dimensions details page for a paper: by its publisher DOI, or by its arXiv DOI for preprints. */
+const dimURL = (doi, ax) => doi ? `https://badge.dimensions.ai/details/doi/${doi}` : (ax ? `https://badge.dimensions.ai/details/doi/10.48550/arXiv.${ax}` : null);
+/* Show the field citation ratio (citations relative to papers of the same field and age) when it is at least this high. */
+const FCR_MIN = 5;
 const PUBS = [
   { n:1,  a:"<b>Yamasaki</b>", y:"", t:"A Butterfly Collector's View of Fast Radio Bursts: Repeating Sources Go Quiet within a Few Years", j:"ApJL, submitted", ax:"2611.24202", cat:"first" },
   { n:2,  a:"<b>Yamasaki</b>, Hashimoto, Wada & Goto", y:"", t:"Fast Radio Burst Population Constrained by Source-Count Growth and Burst Clustering", j:"ApJ, submitted", ax:"2611.15099", cat:"first" },
@@ -575,7 +582,7 @@ function render(f) {
         <p class="j">${esc(p.j)}${p.ax ? ` · <a href="https://arxiv.org/abs/${p.ax}" target="_blank" rel="noopener">arXiv:${p.ax}</a>` : ""}</p>
         ${(p.rep || p.stu) ? `<div class="tags">${p.rep ? `<span class="tag rep">Representative ${p.rep}</span>` : ""}${p.stu ? `<span class="tag stu">Student-led</span>` : ""}</div>` : ""}
       </div>
-      <span class="c">${p.c ? `<b>${p.c}</b>citations` : ""}</span>
+      <span class="c">${p.c ? (p.dim ? `<a href="${p.dim}" target="_blank" rel="noopener" title="Dimensions"><b>${p.c}</b>citations</a>` : `<b>${p.c}</b>citations`) : ""}${p.fcr >= FCR_MIN ? `<span class="fcr">${Math.round(p.fcr)}× field avg.</span>` : ""}</span>
     </li>`).join("");
 }
 const btns = document.querySelectorAll(".filters button");
@@ -635,12 +642,12 @@ function applyAds(A) {
     p.c = r.c;
     p.doi = r.doi;
     const pc = (r.doi && PUB_CITES[r.doi.toLowerCase()]) || (!r.doi && p.ax && PUB_CITES_AX[p.ax]);
-    if (pc) { p.c = pc.c; p.csrc = "dimensions"; }
+    if (pc) { p.c = pc.c; p.csrc = "dimensions"; p.fcr = pc.fcr; p.dim = dimURL(r.doi, p.ax); }
     if (r.j && /submitted|accepted|in press/i.test(p.j)) { p.j = r.j; if (r.y) p.y = r.y; }
   }
   const fresh = (A.new || []).map(p => {
     const pc = (p.doi && PUB_CITES[p.doi.toLowerCase()]) || (!p.doi && p.ax && PUB_CITES_AX[p.ax]);
-    return pc ? { ...p, c: pc.c, csrc: "dimensions", auto: true } : { ...p, auto: true };
+    return pc ? { ...p, c: pc.c, csrc: "dimensions", fcr: pc.fcr, dim: dimURL(p.doi, p.ax), auto: true } : { ...p, auto: true };
   });
   ALL = ["first", "co", "review"].flatMap(cat => [...fresh.filter(p => p.cat === cat), ...PUBS.filter(p => p.cat === cat)]);
   ALL.forEach((p, i) => p.n = i + 1);
