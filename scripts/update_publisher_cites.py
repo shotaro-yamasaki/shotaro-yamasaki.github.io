@@ -5,8 +5,8 @@ count and the field citation ratio. This script uses that count. If Dimensions h
 the Crossref count (is-referenced-by-count) that publishers register. This script reads the DOIs that
 scripts/update_pubs.py saved in data/ads.json, asks Crossref for each paper's count
 and writes data/publisher_cites.json.
-index.html shows this count for every paper that has a publisher DOI. Papers without one
-(preprints) keep the NASA ADS count.
+Preprints without a publisher DOI are looked up in Dimensions by their arXiv DOI. index.html
+shows these counts, and keeps the NASA ADS count only when Dimensions has none.
 
 Runs once a week from .github/workflows/update-publisher-cites.yml. No token is needed.
 Optional: set CROSSREF_MAILTO to a contact address to use Crossref's "polite" pool.
@@ -109,9 +109,30 @@ def main():
         time.sleep(0.2)
     if dois and len(failed) == len(dois):
         sys.exit("Crossref could not be reached for any paper. Nothing written.")
-    out = {"updated": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(), "by_doi": by_doi}
+    # Preprints have no publisher DOI. Dimensions also tracks arXiv preprints by their arXiv DOI.
+    ads = json.loads(ADS.read_text(encoding="utf-8"))
+    old_ax = json.loads(OUT.read_text(encoding="utf-8")).get("by_arxiv", {}) if OUT.exists() else {}
+    by_arxiv = {}
+    pre = sorted(k for k, v in ads.get("by_arxiv", {}).items() if not v.get("doi"))
+    pre += sorted(x["ax"] for x in ads.get("new", []) if x.get("ax") and not x.get("doi"))
+    for ax in pre:
+        try:
+            dc, fcr = dimensions_metrics(f"10.48550/arXiv.{ax}")
+        except Exception as e:  # noqa: BLE001
+            print(f"  arXiv:{ax}: Dimensions failed ({e}); keeping last week's value")
+            if ax in old_ax:
+                by_arxiv[ax] = old_ax[ax]
+            continue
+        if dc is None:
+            print(f"  arXiv:{ax}: not in Dimensions")
+            continue
+        by_arxiv[ax] = {"c": dc, "fcr": fcr, "src": "dimensions"}
+        print(f"  arXiv:{ax}: {dc} [dimensions]")
+        time.sleep(0.2)
+    out = {"updated": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
+           "by_doi": by_doi, "by_arxiv": by_arxiv}
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"wrote {len(by_doi)} counts -> {OUT}")
+    print(f"wrote {len(by_doi)} DOI counts and {len(by_arxiv)} preprint counts -> {OUT}")
 
 
 if __name__ == "__main__":

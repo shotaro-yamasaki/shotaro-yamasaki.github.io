@@ -617,13 +617,13 @@ function applyAds(A) {
     if (!r) continue;
     p.c = r.c;
     p.doi = r.doi;
-    const pc = r.doi && PUB_CITES[r.doi.toLowerCase()];
-    if (pc) { p.c = pc.c; p.csrc = "publisher"; }
+    const pc = (r.doi && PUB_CITES[r.doi.toLowerCase()]) || (!r.doi && p.ax && PUB_CITES_AX[p.ax]);
+    if (pc) { p.c = pc.c; p.csrc = "dimensions"; }
     if (r.j && /submitted|accepted|in press/i.test(p.j)) { p.j = r.j; if (r.y) p.y = r.y; }
   }
   const fresh = (A.new || []).map(p => {
-    const pc = p.doi && PUB_CITES[p.doi.toLowerCase()];
-    return pc ? { ...p, c: pc.c, csrc: "publisher", auto: true } : { ...p, auto: true };
+    const pc = (p.doi && PUB_CITES[p.doi.toLowerCase()]) || (!p.doi && p.ax && PUB_CITES_AX[p.ax]);
+    return pc ? { ...p, c: pc.c, csrc: "dimensions", auto: true } : { ...p, auto: true };
   });
   ALL = ["first", "co", "review"].flatMap(cat => [...fresh.filter(p => p.cat === cat), ...PUBS.filter(p => p.cat === cat)]);
   ALL.forEach((p, i) => p.n = i + 1);
@@ -647,16 +647,17 @@ function applyAds(A) {
                 ja: `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`, zh: `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日` };
   const sci = "https://scixplorer.org/search?q=orcid%3A0000-0002-1688-8708&amp;sort=date+desc";
   setText(document.getElementById("pubsource"),
-    `Citation counts of published papers are those shown on the journal websites (Dimensions) and are updated every week. Preprints use NASA ADS, updated every day (last update: ${ymd.en}). For the full record, see <a href="${sci}" target="_blank" rel="noopener">SciX</a>.`,
-    `出版済みの論文の被引用数は各学術誌のサイトに表示される値(Dimensions)で、毎週自動で更新しています。プレプリントはNASA ADSの値で、毎日更新しています(最終更新:${ymd.ja})。全体は<a href="${sci}" target="_blank" rel="noopener">SciX</a>をご覧ください。`,
-    `已出版論文的引用次數取自各期刊網站顯示的數值(Dimensions),每週自動更新。預印本取自NASA ADS,每日更新(最後更新:${ymd.zh})。完整列表請見<a href="${sci}" target="_blank" rel="noopener">SciX</a>。`);
+    `Citation counts are from Dimensions, the source shown on the journal websites, and are updated every week. Publication data come from NASA ADS, updated every day (last update: ${ymd.en}). For the full record, see <a href="${sci}" target="_blank" rel="noopener">SciX</a>.`,
+    `被引用数は各学術誌のサイトに表示されるDimensionsの値で、毎週自動で更新しています。論文情報はNASA ADSから毎日更新しています(最終更新:${ymd.ja})。全体は<a href="${sci}" target="_blank" rel="noopener">SciX</a>をご覧ください。`,
+    `引用次數取自各期刊網站顯示的Dimensions數值,每週自動更新。論文資料每日由NASA ADS更新(最後更新:${ymd.zh})。完整列表請見<a href="${sci}" target="_blank" rel="noopener">SciX</a>。`);
   render(FILTER);
 }
 /* Weekly publisher counts (data/publisher_cites.json, from Crossref). If the file is missing, ADS counts are used. */
-let PUB_CITES = {};
+let PUB_CITES = {}, PUB_CITES_AX = {};
 const getJSON = u => fetch(u + "?" + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null);
 Promise.all([getJSON("data/ads.json"), getJSON("data/publisher_cites.json")]).then(([A, P]) => {
   if (P && P.by_doi) PUB_CITES = P.by_doi;
+  if (P && P.by_arxiv) PUB_CITES_AX = P.by_arxiv;
   if (A) applyAds(A);
 });
 
