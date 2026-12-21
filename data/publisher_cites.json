@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T07:55:27+00:00",
+ "updated": "2026-12-21T08:49:37+00:00",
  "by_doi": {
   "10.1038/nature17140": {
    "c": 255,
@@ -7,7 +7,7 @@
    "crossref": 237,
    "src": "dimensions",
    "dimensions": 255,
-   "fcr": 55.08
+   "fcr": 55.05
   },
   "10.1051/0004-6361/202452714": {
    "c": 10,
@@ -18,12 +18,12 @@
    "fcr": null
   },
   "10.1088/1538-3873/ac8f71": {
-   "c": 109,
+   "c": 110,
    "publisher": "IOP Publishing",
    "crossref": 73,
    "src": "dimensions",
-   "dimensions": 109,
-   "fcr": 34.17
+   "dimensions": 110,
+   "fcr": 34.44
   },
   "10.1088/1538-3873/ae918e": {
    "c": 0,
@@ -47,7 +47,7 @@
    "crossref": 67,
    "src": "dimensions",
    "dimensions": 87,
-   "fcr": 27.27
+   "fcr": 27.24
   },
   "10.1093/mnras/stac1689": {
    "c": 7,
@@ -74,12 +74,12 @@
    "fcr": 0.31
   },
   "10.1093/mnras/stac483": {
-   "c": 28,
+   "c": 29,
    "publisher": "Oxford University Press (OUP)",
    "crossref": 22,
    "src": "dimensions",
-   "dimensions": 28,
-   "fcr": 8.78
+   "dimensions": 29,
+   "fcr": 9.08
   },
   "10.1093/mnras/stac699": {
    "c": 3,
@@ -95,15 +95,15 @@
    "crossref": 23,
    "src": "dimensions",
    "dimensions": 39,
-   "fcr": 13.66
+   "fcr": 13.65
   },
   "10.1093/mnras/stae281": {
-   "c": 19,
+   "c": 20,
    "publisher": "Oxford University Press (OUP)",
    "crossref": 16,
    "src": "dimensions",
-   "dimensions": 19,
-   "fcr": 8.43
+   "dimensions": 20,
+   "fcr": 8.85
   },
   "10.1093/mnras/stw1206": {
    "c": 29,
@@ -135,7 +135,7 @@
    "crossref": 66,
    "src": "dimensions",
    "dimensions": 81,
-   "fcr": 19.07
+   "fcr": 19.06
   },
   "10.1093/pasj/psy102": {
    "c": 6,
@@ -146,12 +146,12 @@
    "fcr": 1.41
   },
   "10.3847/1538-4357/ab58c4": {
-   "c": 180,
+   "c": 181,
    "publisher": "American Astronomical Society",
    "crossref": 115,
    "src": "dimensions",
-   "dimensions": 180,
-   "fcr": 46.99
+   "dimensions": 181,
+   "fcr": 47.22
   },
   "10.3847/1538-4357/ad2fce": {
    "c": 6,
@@ -194,11 +194,11 @@
    "fcr": null
   },
   "10.3847/2041-8213/ae2d19": {
-   "c": 11,
+   "c": 12,
    "publisher": "American Astronomical Society",
    "crossref": 4,
    "src": "dimensions",
-   "dimensions": 11,
+   "dimensions": 12,
    "fcr": null
   }
  },
@@ -219,6 +219,16 @@
    "src": "dimensions"
   },
   "2611.24202": {
+   "c": 0,
+   "fcr": null,
+   "src": "dimensions"
+  },
+  "2612.23264": {
+   "c": 0,
+   "fcr": null,
+   "src": "dimensions"
+  },
+  "2612.23571": {
    "c": 0,
    "fcr": null,
    "src": "dimensions"
