@@ -186,7 +186,7 @@ footer{background:var(--sea);color:#fff;padding:48px 0}.ackrow{display:flex;flex
 {
 const cv=document.getElementById('spad'),cx=cv.getContext('2d'),out=document.getElementById('cnt');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W,H,C,R,cell,P,col,cnt,flash,mark,cum,total=0,goal,raf;
+let W,H,C,R,cell,P,col,cnt,flash,mark,cum,total=0,goal,raf,pm;
 const tv=document.getElementById('tt'),tx=tv.getContext('2d');let TW,TH,ticks=[];const SP=110,ACC='#ff8a5c';
 function tsize(){const r=tv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);TW=r.width;TH=r.height;tv.width=TW*d;tv.height=TH*d;tx.setTransform(d,0,0,d,0,0)}
 function tdraw(now){tx.clearRect(0,0,TW,TH);const y0=18,y1=TH-4;tx.strokeStyle='#1d4a52';tx.lineWidth=1;tx.beginPath();tx.moveTo(0,y1+.5);tx.lineTo(TW,y1+.5);tx.stroke();
@@ -219,6 +219,7 @@ function setup(){
   let s=0;
   for(let i=0;i<n;i++){const r_=px[i*4],g_=px[i*4+1],b_=px[i*4+2],L=(.3*r_+.59*g_+.11*b_)/255;P[i]=.004+L*L;col[i]=[r_,g_,b_];s+=P[i];cum[i]=s}
   for(let i=0;i<n;i++)cum[i]/=s;
+  pm=0;for(let i=0;i<n;i++)pm=Math.max(pm,P[i]/s);
   total=0;goal=n*14;
   tsize();
   if(still){for(let i=0;i<n;i++){cnt[i]=Math.round(P[i]/s*goal)}total=goal;draw();const now=performance.now();ticks=[];for(let x=8;x<TW;x+=8+Math.random()*60)ticks.push({t:now-(TW-x)*1000/SP});tdraw(now);return}
@@ -227,11 +228,11 @@ function setup(){
 function pick(){let a=0,b=cum.length-1;const u=Math.random();while(a<b){const m=(a+b)>>1;if(cum[m]<u)a=m+1;else b=m}return a}
 function draw(){
   cx.fillStyle='#050d10';cx.fillRect(0,0,W,H);
-  const s=cell-1;
+  const s=cell-1,ref=pm*Math.max(total,goal*.35);
   for(let i=0;i<cnt.length;i++){
     const x=(i%C)*cell,y=((i/C)|0)*cell;
     if(flash[i]){cx.fillStyle='#fff';flash[i]--}
-    else{const v=1-Math.exp(-cnt[i]/6),c=col[i];
+    else{const v=Math.min(1,Math.sqrt(cnt[i]/ref)),c=col[i];
       if(v<.02){cx.fillStyle='#0b181c'}else{cx.fillStyle='rgb('+(c[0]*v+11*(1-v)|0)+','+(c[1]*v+24*(1-v)|0)+','+(c[2]*v+28*(1-v)|0)+')'}}
     cx.fillRect(x,y,s,s);
     if(mark[i]){cx.strokeStyle=ACC;cx.lineWidth=2;cx.strokeRect(x-1.5,y-1.5,s+3,s+3);mark[i]--}
