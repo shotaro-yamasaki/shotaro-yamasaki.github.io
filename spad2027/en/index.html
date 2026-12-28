@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPAD Kickoff Meeting 2027</title>
+<meta name="claude:search" content="Conference page for a small research meeting: dates, the hot-spring inn venue, access, a tentative program, participants and contact on one page. At the top, photons arrive one by one on a single-photon detector pixel array and slowly build up an image of a sunset over the sea.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1f24);--ink:light-dark(#122a30,#e6f1f2);--sub:light-dark(#4a6268,#9fb8bc);--sea:#0e5a66;--sea2:light-dark(#e3f1f2,#12333a);--acc:#e2663f;--line:light-dark(#d5e4e6,#21474e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+a{color:var(--acc)}h2{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:0 0 20px}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}section{padding:56px 0;border-top:1px solid var(--line)}
+html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--sea);color:#fff}
+nav .w{display:flex;gap:4px 20px;align-items:center;overflow-x:auto;white-space:nowrap;padding-block:12px}
+nav b{margin-right:auto;font-weight:900}nav a,nav b{flex:none}nav a{color:#fff;text-decoration:none;opacity:.9}nav a:hover{opacity:1;text-decoration:underline}
+</style>
+<nav><div class="w"><b>SPAD Kickoff 2027</b><a href="#about">About</a><a href="#program">Program (tentative)</a><a href="#venue">Venue</a><a href="#access">Access</a><a href="#people">Participants</a><a href="#contact">Contact</a><a href="../" lang="ja">日本語</a></div></nav>
+
+<style>
+.hero{background:#050d10;color:#fff;position:relative;overflow:hidden;min-height:min(78vh,620px);display:flex;align-items:flex-start}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(5,13,16,.92) 0%,rgba(5,13,16,.6) 38%,rgba(5,13,16,0) 62%);pointer-events:none}
+.hero .w{position:relative;z-index:1;width:100%;padding-top:56px;padding-bottom:56px}
+.hero h1{font-size:clamp(36px,7vw,60px);line-height:1.05;font-weight:900;margin:0 0 18px}
+.hero p{margin:0;font-size:clamp(17px,2.4vw,21px);max-width:26em}
+.hero .date{display:inline-block;margin-top:24px;background:#fff;color:var(--sea);font-weight:700;padding:10px 18px;border-radius:6px}
+.hero .pause{position:absolute;left:16px;bottom:12px;z-index:1;font:13px/1 inherit;font-family:inherit;color:#e6f1f2;background:rgba(5,13,16,.7);border:1px solid #2f6670;border-radius:4px;padding:8px 12px;min-height:32px;cursor:pointer}.hero .pause:hover{border-color:#9fd8de}.hero .pause:focus-visible{outline:2px solid #9fd8de;outline-offset:2px}
+.hero .cnt{position:absolute;right:16px;bottom:12px;z-index:1;font-size:13px;color:#9fd8de;font-variant-numeric:tabular-nums;background:rgba(5,13,16,.6);padding:4px 10px;border-radius:4px}
+</style>
+<header class="hero">
+  <canvas id="spad" aria-hidden="true"></canvas>
+  <div class="w">
+    <h1>SPAD<br>Kickoff Meeting<br>2027</h1>
+    <p>A two-day research meeting at Nishiura Onsen, overlooking Mikawa Bay, Japan.</p>
+    <div class="date">March 16 (Tue) – 17 (Wed), 2027</div>
+  </div>
+  <button class="pause" id="pz" type="button" aria-pressed="false">Pause animation</button>
+  <div class="cnt" id="cnt" aria-hidden="true">Photons detected: 0</div>
+</header>
+
+<style>
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:8px}
+.facts div{background:var(--sea2);border-radius:8px;padding:18px}
+.facts small{display:block;color:var(--sub);font-size:14px}.facts strong{font-size:18px}
+</style>
+<section id="about"><div class="w">
+  <h2>About</h2>
+  <p>A SPAD (single-photon avalanche diode) is a semiconductor sensor that detects photons one by one and records the arrival time of each photon with a precision of about a nanosecond. In astronomy, SPADs open a new window on very fast variability in optical light.</p>
+  <p>This meeting is the kickoff of a project that uses SPAD sensors on the University of Tokyo Atacama Observatory (TAO) telescope to study fast variability of neutron stars, such as fast radio bursts and pulsars. The members will introduce their research and discuss future plans. It is a small meeting (about 10 people) held in the meeting room of a hot-spring inn.</p>
+  <div class="facts">
+    <div><small>Dates</small><strong>March 16 (Tue) 13:30 – March 17 (Wed) 12:00, 2027</strong></div>
+    <div><small>Venue</small><strong>Wano Resort Hazu (Nishiura Onsen, Gamagori, Aichi)</strong></div>
+    <div><small>Accommodation</small><strong>One night with dinner and breakfast, single Japanese-style rooms for all</strong></div>
+    <div><small>Organizer</small><strong>Tomonori Totani (University of Tokyo)</strong></div>
+  </div>
+</div></section>
+
+<style>
+.day{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:720px){.day{grid-template-columns:minmax(0,1fr)}}
+.day h3{margin:0 0 10px;font-size:19px;color:var(--sea)}
+:root[data-theme=dark] .day h3{color:#7fc8d0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .day h3{color:#7fc8d0}}
+.day ol{list-style:none;margin:0;padding:0}
+.day li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.day time{font-weight:700}.day .s{background:var(--acc);color:#fff;border-radius:4px;padding:1px 8px;font-size:14px;margin-left:6px}
+.note{color:var(--sub);font-size:14px;margin-top:16px}
+</style>
+<section id="program"><div class="w">
+  <h2>Program (tentative)</h2>
+  <div class="day">
+    <div>
+      <h3>March 16 (Tue)</h3>
+      <ol>
+        <li><time>12:50</time><span>Inn shuttle bus leaves Meitetsu Nishiura Station</span></li>
+        <li><time>13:30–17:00</time><span>Session 1<span class="s">Meeting</span><br>Kickoff and research introductions</span></li>
+        <li><time>From 15:00</time><span>Check-in (during a break)</span></li>
+        <li><time>About 18:00</time><span>Dinner</span></li>
+        <li><time>After dinner</time><span>Social gathering</span></li>
+      </ol>
+    </div>
+    <div>
+      <h3>March 17 (Wed)</h3>
+      <ol>
+        <li><time>Morning</time><span>Breakfast</span></li>
+        <li><time>9:00–12:00</time><span>Session 2<span class="s">Meeting</span><br>Discussion and future plans</span></li>
+        <li><time>12:00</time><span>Close</span></li>
+      </ol>
+    </div>
+  </div>
+  <p class="note">The meeting times are fixed. The session contents and the times of dinner and the return shuttle are tentative and will be updated on this page.</p>
+</div></section>
+
+<style>
+.venue{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;align-items:start}
+@media(max-width:720px){.venue{grid-template-columns:minmax(0,1fr)}}
+dl{margin:0;display:grid;grid-template-columns:6em minmax(0,1fr);gap:8px 14px}dt{color:var(--sub)}dd{margin:0}
+.box{background:var(--sea2);border-radius:8px;padding:20px}.box p{margin:0 0 8px}
+.map{margin-top:28px}.map iframe{display:block;width:100%;height:clamp(280px,45vw,420px);border:0;border-radius:8px;background:var(--sea2)}.map p{margin:8px 0 0;font-size:14px}
+</style>
+<section id="venue"><div class="w">
+  <h2>Venue and accommodation</h2>
+  <div class="venue">
+    <dl>
+      <dt>Name</dt><dd>Wano Resort Hazu (和のリゾート はづ)</dd>
+      <dt>Address</dt><dd>17-1 Oyama, Nishiura-cho, Gamagori, Aichi 443-0105, Japan</dd>
+      <dt>Phone</dt><dd>+81-533-58-1811</dd>
+      <dt>Rooms</dt><dd>Single Japanese-style rooms (12 tatami mats), dinner and breakfast included</dd>
+      <dt>Meeting room</dt><dd>Banquet hall in the inn (Mar 16 13:30–17:00, Mar 17 9:00–12:00)</dd>
+      <dt>Inn info</dt><dd><a href="https://travel.rakuten.co.jp/HOTEL/18354/">The inn on Rakuten Travel (Japanese)</a></dd>
+    </dl>
+    <div class="box">
+      <p><strong>Costs</strong></p>
+      <p>We will tell you later how to settle the costs of accommodation and the meeting.</p>
+      <p>Drinks and snacks for the social gathering will be paid separately by the participants.</p>
+    </div>
+  </div>
+  <div class="map">
+    <iframe src="https://www.google.com/maps?q=%E5%92%8C%E3%81%AE%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%E3%81%AF%E3%81%A5%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E8%92%B2%E9%83%A1%E5%B8%82%E8%A5%BF%E6%B5%A6%E7%94%BA%E5%A4%A7%E5%B1%B117-1&amp;z=16&amp;output=embed" title="Map of Wano Resort Hazu" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%92%8C%E3%81%AE%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%E3%81%AF%E3%81%A5%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E8%92%B2%E9%83%A1%E5%B8%82%E8%A5%BF%E6%B5%A6%E7%94%BA%E5%A4%A7%E5%B1%B117-1">Open in Google Maps</a></p>
+  </div>
+</div></section>
+
+<style>
+.route{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 24px}
+.route span{background:var(--sea);color:#fff;border-radius:6px;padding:8px 14px;font-weight:700}
+.route i{font-style:normal;color:var(--sub);font-size:14px}
+</style>
+<section id="access"><div class="w">
+  <h2>Access</h2>
+  <p>The nearest station is <strong>Nishiura Station</strong> on the Meitetsu Gamagori Line. On the first day, <strong>the inn&#39;s shuttle bus leaves Nishiura Station at about 12:50</strong> (about 7 min). Please arrive at Nishiura Station before then.</p>
+  <h3>From Nagoya (about 1 h 20 min)</h3>
+  <div class="route"><span>Nagoya</span><i>JR Tokaido Line, ~40 min</i><span>Gamagori</span><i>Meitetsu Gamagori Line, ~10 min</i><span>Nishiura</span><i>Shuttle bus, ~7 min</i><span>Hazu</span></div>
+  <h3>From Tokyo (Shinkansen)</h3>
+  <div class="route"><span>Toyohashi</span><i>JR Tokaido Line, ~15 min</i><span>Gamagori</span><i>Meitetsu Gamagori Line, ~10 min</i><span>Nishiura</span><i>Shuttle bus, ~7 min</i><span>Hazu</span></div>
+  <p class="note">Travel times are approximate. Trains on the Meitetsu Gamagori Line are infrequent, so please check the timetable in advance. If you miss the shuttle, you can take a taxi (about 5 min) or a local bus from Nishiura Station.</p>
+</div></section>
+
+<style>
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;list-style:none;padding:0;margin:0}
+.ppl li{border:1px solid var(--line);border-radius:6px;padding:10px 14px}
+.ppl small{display:block;color:var(--sub);font-size:14px;line-height:1.5}
+</style>
+<section id="people"><div class="w">
+  <h2>Participants (9)</h2>
+  <ul class="ppl">
+    <li>Tomonori Totani<small>University of Tokyo, Department of Astronomy</small></li>
+    <li>Shigeyuki Sako<small>University of Tokyo, Institute of Astronomy</small></li>
+    <li>Keiichi Maeda<small>Kyoto University</small></li>
+    <li>Yuu Niino<small>University of Tokyo, Kiso Observatory</small></li>
+    <li>Shota Kisaka<small>Hiroshima University</small></li>
+    <li>Shotaro Yamasaki<small>National Chung Hsing University, Taiwan</small></li>
+    <li>Keito Kurashima<small>University of Tokyo, Institute of Astronomy</small></li>
+    <li>Hirotaka Matsumiya<small>University of Tokyo, Department of Astronomy</small></li>
+    <li>Natsu Madokoro<small>University of Tokyo, Institute of Astronomy</small></li>
+  </ul>
+</div></section>
+
+<style>
+footer{background:var(--sea);color:#fff;padding:48px 0}.ackrow{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.3)}.ack{margin:0;font-size:15px;flex:1 1 300px}.logo{flex:none;background:#fff;border-radius:6px;padding:8px 12px;line-height:0}.logo img{height:56px;width:auto;display:block}footer a{color:#fff}footer h2{color:#fff}
+</style>
+<footer id="contact"><div class="w">
+  <h2>Contact</h2>
+  <p>Local organizers: Shotaro Yamasaki (National Chung Hsing University), Hirotaka Matsumiya (University of Tokyo)<br>
+  Email: shotaro.s.yamasaki@gmail.com</p>
+  <div class="ackrow"><a class="logo" href="https://www.jsps.go.jp/index.html" title="Go to the JSPS website"><img src="https://www.jsps.go.jp/file/storage/j-sitepolicy/logo/jsps_logo.png" alt="Japan Society for the Promotion of Science (JSPS)" height="56"></a>
+  <p class="ack">This meeting is supported by JSPS KAKENHI Grant Number 26H02063 (PI: Tomonori Totani).</p></div>
+</div></footer>
+
+<script>
+{
+const cv=document.getElementById('spad'),cx=cv.getContext('2d'),out=document.getElementById('cnt');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,C,R,cell,P,col,cnt,flash,cum,total=0,goal,raf,pm;
+function scene(){
+  const o=document.createElement('canvas');o.width=C;o.height=R;const g=o.getContext('2d');
+  const sky=g.createLinearGradient(0,0,0,R*.55);sky.addColorStop(0,'#000');sky.addColorStop(1,'#123');
+  g.fillStyle=sky;g.fillRect(0,0,C,R);
+  const sx=C*.78,sy=R*.3,sr=Math.max(2.5,R*.09);
+  const glow=g.createRadialGradient(sx,sy,0,sx,sy,sr*4);glow.addColorStop(0,'rgba(255,190,120,.55)');glow.addColorStop(1,'rgba(255,190,120,0)');
+  g.fillStyle=glow;g.fillRect(0,0,C,R);
+  g.fillStyle='#ffd39a';g.beginPath();g.arc(sx,sy,sr,0,7);g.fill();
+  g.fillStyle='#1d4a52';g.beginPath();g.moveTo(0,R*.62);
+  [[.12,.42],[.25,.55],[.38,.4],[.5,.58],[.62,.5],[1,.58]].forEach(([a,b])=>g.lineTo(C*a,R*b));
+  g.lineTo(C,R*.62);g.closePath();g.fill();
+  const sea=g.createLinearGradient(0,R*.6,0,R);sea.addColorStop(0,'#1f6f7a');sea.addColorStop(1,'#7cc7cf');
+  g.fillStyle=sea;g.fillRect(0,R*.6,C,R*.4);
+  g.strokeStyle='rgba(255,220,170,.9)';g.lineWidth=1;
+  for(let y=R*.64;y<R;y+=Math.max(1.5,R*.045)){const w=(y-R*.6)/(R*.4);g.beginPath();g.moveTo(sx-sr*(1+3*w),y);g.lineTo(sx+sr*(1+3*w),y);g.stroke()}
+  g.strokeStyle='rgba(220,245,247,.55)';
+  for(let k=0;k<C*R/90;k++){const x=Math.random()*C,y=R*(.66+Math.random()*.34);g.beginPath();g.moveTo(x,y);g.lineTo(x+1.5+Math.random()*3,y);g.stroke()}
+  g.fillStyle='#e9f4f5';const hx=C*.6,hy=R*.6;g.fillRect(hx,hy-R*.06,C*.06,R*.06);
+  return g.getImageData(0,0,C,R).data;
+}
+function setup(){
+  const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+  W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  cell=W<600?8:10;C=Math.ceil(W/cell);R=Math.ceil(H/cell);
+  const px=scene(),n=C*R;P=new Float32Array(n);col=new Array(n);cnt=new Uint16Array(n);flash=new Uint8Array(n);cum=new Float64Array(n);
+  let s=0;
+  for(let i=0;i<n;i++){const r_=px[i*4],g_=px[i*4+1],b_=px[i*4+2],L=(.3*r_+.59*g_+.11*b_)/255;P[i]=.004+L*L;col[i]=[r_,g_,b_];s+=P[i];cum[i]=s}
+  for(let i=0;i<n;i++)cum[i]/=s;
+  pm=0;for(let i=0;i<n;i++)pm=Math.max(pm,P[i]/s);
+  total=0;goal=n*14;
+  if(still){for(let i=0;i<n;i++){cnt[i]=Math.round(P[i]/s*goal)}total=goal;draw();return}
+  cancelAnimationFrame(raf);if(paused){for(let i=0;i<n;i++)cnt[i]=Math.round(P[i]/s*goal);total=goal;draw();pz.textContent='Resume animation';pz.setAttribute('aria-pressed','true')}else loop();
+}
+function pick(){let a=0,b=cum.length-1;const u=Math.random();while(a<b){const m=(a+b)>>1;if(cum[m]<u)a=m+1;else b=m}return a}
+function draw(){
+  cx.fillStyle='#050d10';cx.fillRect(0,0,W,H);
+  const s=cell-1,ref=pm*Math.max(total,goal*.35);
+  for(let i=0;i<cnt.length;i++){
+    const x=(i%C)*cell,y=((i/C)|0)*cell;
+    const v=Math.min(1,Math.sqrt(cnt[i]/ref)),c=col[i];
+    let r=c[0]*v+11*(1-v),g=c[1]*v+24*(1-v),b=c[2]*v+28*(1-v);
+    if(flash[i]){const a=.4*flash[i]/FL;r+=(235-r)*a;g+=(245-g)*a;b+=(245-b)*a;flash[i]--}
+    cx.fillStyle='rgb('+(r|0)+','+(g|0)+','+(b|0)+')';
+    cx.fillRect(x,y,s,s);
+  }
+  out.textContent='Photons detected: '+total.toLocaleString('en-US');
+}
+function loop(){
+  const hi=Math.max(40,cnt.length/25),lo=Math.max(3,cnt.length/900),rate=Math.round(lo+(hi-lo)*Math.exp(-2.5*total/goal));
+  const fp=Math.min(1,25/rate);
+  for(let k=0;k<rate;k++){const i=pick();cnt[i]=Math.min(65000,cnt[i]+1);if(Math.random()<fp)flash[i]=FL;total++}
+  draw();if(!paused)raf=requestAnimationFrame(loop);
+}
+const FL=8,pz=document.getElementById('pz');let paused=false;
+try{paused=localStorage.getItem('spadPause')==='1'}catch(e){}
+function setP(p){paused=p;pz.textContent=p?'Resume animation':'Pause animation';pz.setAttribute('aria-pressed',String(p));try{localStorage.setItem('spadPause',p?'1':'0')}catch(e){}
+  if(p){cancelAnimationFrame(raf);flash.fill(0);draw()}else{cancelAnimationFrame(raf);loop()}}
+pz.addEventListener('click',()=>setP(!paused));
+if(still)pz.hidden=true;
+let t;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(setup,150)}).observe(cv);
+}
+</script>
+</body>
+</html>
