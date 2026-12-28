@@ -56,7 +56,7 @@ nav b{margin-right:auto;font-weight:900}nav a,nav b{flex:none}nav a{color:#fff;t
 <section id="about"><div class="w">
   <h2>概要</h2>
   <p>SPAD(Single-Photon Avalanche Diode、単一光子アバランシェダイオード)は、光子を1個ずつ検出し、その到着時刻をナノ秒程度の精度で記録できる半導体センサーです。天文観測に使うと、可視光でこれまでにない速さの時間変動を捉えられると期待されています。</p>
-  <p>本研究会は、SPAD センサーと東京大学アタカマ天文台(TAO)望遠鏡を使って、高速電波バーストやパルサーなどの中性子星のバースト現象に迫るプロジェクトのキックオフです。関係するメンバーが集まり、研究の紹介と今後の計画について議論します。少人数(約10名)で、温泉宿の会議室を使って集中して話し合う形式です。</p>
+  <p>本研究会は、SPAD センサーと東京大学アタカマ天文台(TAO)望遠鏡を使って、高速電波バーストやパルサーなど、中性子星の高速な時間変動に迫るプロジェクトのキックオフです。関係するメンバーが集まり、研究の紹介と今後の計画について議論します。少人数(約10名)で、温泉宿の会議室を使って集中して話し合う形式です。</p>
   <div class="facts">
     <div><small>日程</small><strong>2027年3月16日(火)13:30 〜 17日(水)12:00</strong></div>
     <div><small>会場</small><strong>和のリゾート はづ(愛知県蒲郡市・西浦温泉)</strong></div>
@@ -166,10 +166,10 @@ footer{background:var(--sea);color:#fff;padding:48px 0}.ackrow{display:flex;flex
 </style>
 <footer id="contact"><div class="w">
   <h2>連絡先</h2>
-  <p>世話人:山崎 翔太郎(国立中興大学)、松宮 広空(東京大学)<br>
-  お問い合わせ:shotaro.s.yamasaki@gmail.com</p>
+  <p>世話人: 山崎 翔太郎(国立中興大学)、松宮 広空(東京大学)<br>
+  お問い合わせ: shotaro.s.yamasaki@gmail.com</p>
   <div class="ackrow"><a class="logo" href="https://www.jsps.go.jp/index.html" title="日本学術振興会のウェブサイトへ"><img src="https://www.jsps.go.jp/file/storage/j-sitepolicy/logo/jsps_logo.png" alt="日本学術振興会(JSPS)" height="56"></a>
-  <p class="ack">本研究会は、JSPS 科研費 基盤研究(A) 26H02063「TAO望遠鏡と新技術可視光センサーで迫る中性子星の物理とバースト現象」(研究代表者:戸谷友則)の支援を受けて開催します。</p></div>
+  <p class="ack">本研究会は、JSPS 科研費 基盤研究(A) 26H02063「TAO望遠鏡と新技術可視光センサーで迫る中性子星の物理とバースト現象」(研究代表者: 戸谷友則)の支援を受けて開催します。</p></div>
 </div></footer>
 
 <script>
@@ -223,7 +223,7 @@ function draw(){
   out.textContent='検出光子数 '+total.toLocaleString('ja-JP');
 }
 function loop(){
-  const rate=total<goal?Math.max(40,cnt.length/25):Math.max(3,cnt.length/900);
+  const rate=total<goal?Math.max(40,cnt.length/25): Math.max(3,cnt.length/900);
   for(let k=0;k<rate;k++){const i=pick();cnt[i]=Math.min(65000,cnt[i]+1);flash[i]=2;total++}
   draw();raf=requestAnimationFrame(loop);
 }
