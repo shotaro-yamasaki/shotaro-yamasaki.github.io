@@ -240,7 +240,7 @@ function draw(){
   out.textContent='検出光子数 '+total.toLocaleString('ja-JP');
 }
 function loop(){
-  const rate=total<goal?Math.max(40,cnt.length/25): Math.max(3,cnt.length/900);
+  const hi=Math.max(40,cnt.length/25),lo=Math.max(3,cnt.length/900),rate=Math.round(lo+(hi-lo)*Math.exp(-2.5*total/goal));
   const now=performance.now(),f=0.12/rate;
   for(let k=0;k<rate;k++){const i=pick();cnt[i]=Math.min(65000,cnt[i]+1);flash[i]=2;total++;if(Math.random()<f){ticks.push({t:now-Math.random()*16});mark[i]=24}}
   draw();tdraw(now);raf=requestAnimationFrame(loop);
