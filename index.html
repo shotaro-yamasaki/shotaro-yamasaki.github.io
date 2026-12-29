@@ -152,6 +152,8 @@ html[lang="ja"] .label { letter-spacing: 0.08em; }
 .news h3 { font: 600 var(--step-1)/1.35 var(--font-body); margin: 0 0 0.3rem; }
 .news p { color: var(--muted); font-size: 0.93rem; max-width: 70ch; }
 .news .lnk { margin-top: 0.4rem; font: 500 0.82rem var(--font-mono); }
+.news .nimg { display: block; margin: 0.7rem 0 0.2rem; max-width: 640px; border-radius: 8px; overflow: hidden; }
+.news .nimg img { display: block; width: 100%; height: auto; }
 @media (max-width: 560px) { .news li { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; } }
 /* mentoring */
 .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
@@ -535,6 +537,7 @@ const NEWS = [
     text:"I am co-organizing this international conference (SOC) at National Quemoy University, Kinmen Island, Taiwan, on April 20–23, 2027. About 50 participants will discuss outrigger networks for wide-field FRB surveys, precise localizations, nearby FRBs and their host galaxies, repeaters, multi-wavelength follow-up and FRB cosmology. Students and early-career researchers are especially welcome. Abstract deadline: February 22, 2027.",
     textJa:"2027年4月20〜23日に台湾・金門島の国立金門大学で開く国際会議で、科学組織委員(SOC)を務めています。約50人の規模で、広視野FRBサーベイのためのアウトリガー観測網、精密な位置決定、近傍FRBと母銀河、リピーター、多波長追観測、FRB宇宙論を議論します。学生や若手研究者の講演・ポスターを特に歓迎します。アブストラクト締切は2027年2月22日です。",
     textZh:"我擔任此國際研討會的科學組織委員(SOC)。會議將於2027年4月20至23日在台灣金門的國立金門大學舉行,約50人參加,討論廣視野FRB巡天的外站觀測網、精確定位、鄰近FRB與宿主星系、重複源、多波段後續觀測及FRB宇宙學。特別歡迎學生與年輕研究者投稿演講或海報。摘要截止日期為2027年2月22日。",
+    img:{ src:"img/news/frb-taiwan-2027.jpg", alt:"FRB-Taiwan 2027 banner: Wide-Field FRB Surveys in the Outrigger Era, April 20–23, 2027, National Quemoy University", w:1600, h:645 },
     link:{ href:"https://events.asiaa.sinica.edu.tw/workshop/20270420/index.php", label:"Conference website" } },
   { date:"2026-12-16", kind:"New paper · co-author", kindJa:"新しい論文・共著", kindZh:"新論文・共同作者", title:"Measuring the Hubble Constant with FRB–Galaxy Angular Cross-Correlations and Application to the Second CHIME/FRB Catalog",
     text:"Led by Tomoki Wada (Tohoku University / NCHU / The University of Hong Kong, first author), with Tetsuya Hashimoto (NCHU), Tomotsugu Goto (NTHU) and me. Most FRBs have no identified host galaxy, which has limited their use in cosmology. This Letter presents a new way to measure the Hubble constant with such FRBs, through their angular cross-correlation with galaxies, and applies it to the second CHIME/FRB catalog. Submitted to ApJL.",
@@ -572,6 +575,7 @@ function renderNews() {
     const text = (LANG === "ja" && n.textJa) || (LANG === "zh" && n.textZh) || n.text;
     return `<li><time datetime="${n.date}">${when}</time><div style="min-width:0">
       <span class="kind">${esc(kind)}</span><h3>${esc(n.title)}</h3><p>${esc(text)}</p>
+      ${n.img ? `<a class="nimg" href="${n.link ? n.link.href : n.img.src}" target="_blank" rel="noopener"><img src="${n.img.src}" alt="${esc(n.img.alt)}" width="${n.img.w}" height="${n.img.h}" loading="lazy"></a>` : ""}
       ${n.link ? `<p class="lnk"><a href="${n.link.href}" target="_blank" rel="noopener">${esc(n.link.label)} ↗</a></p>` : ""}</div></li>`;
   }).join("");
 }
